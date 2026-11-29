@@ -130,7 +130,9 @@ cooling electricity consumption.
 - `data/AM15_bis.mat`: AM1.5 reference solar spectrum (wavelength in µm,
   irradiance in W m⁻² nm⁻¹).
 - `data/Trans_litt_03_20mum.mat`: zenith atmospheric transmittance spectrum
-  (wavelength in µm, transmittance).
+  (wavelength in µm, transmittance), from the infrared transmission spectra
+  published by the Gemini Observatory:
+  https://www.gemini.edu/observing/telescopes-and-sites/sites#Transmission
 - The measured reflectance spectra of the roofing materials are available from
   the corresponding author of the article upon reasonable request. The
   expected file names and format are described in `data/README.md`.

@@ -7,6 +7,10 @@
 | `AM15_bis.mat` | AM1.5 reference solar spectrum | wavelength (µm), spectral irradiance (W m⁻² nm⁻¹) |
 | `Trans_litt_03_20mum.mat` | Zenith atmospheric transmittance | wavelength (µm), transmittance (0–1) |
 
+The atmospheric transmittance comes from the infrared transmission spectra
+published by the Gemini Observatory:
+https://www.gemini.edu/observing/telescopes-and-sites/sites#Transmission
+
 ## Measured spectra of the roofing materials (`spectra/`)
 
 The scripts expect one file per material in `data/spectra/`:
