@@ -1,0 +1,12 @@
+# EnergyPlus working directories and results
+run/
+run_constant/
+results_*.csv
+
+# Weather files are not redistributed (download from energyplus.net/weather)
+data/weather/*.epw
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

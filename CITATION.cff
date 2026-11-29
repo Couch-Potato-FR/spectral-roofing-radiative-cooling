@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Spectrally resolved radiative properties of roofing materials: computational scripts"
+authors:
+  - family-names: Yan
+    given-names: Yufei
+preferred-citation:
+  type: article
+  title: "Spectrally resolved radiative properties of roofing materials for urban heat mitigation and building energy assessment"
+  authors:
+    - family-names: Yan
+      given-names: Yufei
+    - family-names: Hervé
+      given-names: Armande
+    - family-names: Hendel
+      given-names: Martin
+    - family-names: Bourouina
+      given-names: Tarik
+    - family-names: Nefzaoui
+      given-names: Elyes
+  journal: "Urban Climate"
+  volume: 70
+  start: 103169
+  year: 2026
+  doi: 10.1016/j.uclim.2026.103169
