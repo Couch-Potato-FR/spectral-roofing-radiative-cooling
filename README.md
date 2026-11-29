@@ -37,8 +37,6 @@ coupled Python–EnergyPlus simulation described in the article.
 - The weather file `FRA_Paris.Orly.071490_IWEC.epw` (Paris-Orly, IWEC), which
   can be downloaded from https://energyplus.net/weather and placed in
   `data/weather/`.
-- The measured reflectance spectra of the materials, placed in `data/spectra/`
-  (see *Data* below).
 
 ## Usage
 
@@ -105,21 +103,23 @@ are computed from the hourly air temperature and opaque sky cover of the
 weather file and from an estimate of the hourly roof surface temperature;
 EnergyPlus simulates the day; the estimate is then replaced by the mean of the
 estimate and the simulated temperature, until the largest hourly difference is
-below the tolerance (`--tol`). The estimate is carried over from one day to
-the next, starting from 297.15 K.
+below the tolerance (`--tol`, 0.1 K by default). The estimate is carried over
+from one day to the next, starting from 297.15 K.
 
 Two iteration procedures are available (`--iteration`):
 
-- `as-published` (default) is the procedure used for the results of the
-  article. The fluxes of a day are computed once, from the surface temperature
-  estimate obtained on the preceding day, and EnergyPlus is run once per day.
-- `converged` recomputes the fluxes and runs EnergyPlus again at every
-  iteration, so that the surface temperature used for the fluxes and the
-  simulated one agree within the tolerance on the same day.
+- `converged` (default) is the procedure described in the article. The fluxes
+  are recomputed and EnergyPlus is run again at every iteration, until the
+  surface temperature used for the fluxes and the simulated one agree within
+  the tolerance on the same day.
+- `as-published` computes the fluxes of a day once, from the surface
+  temperature estimate obtained on the preceding day, and runs EnergyPlus once
+  per day. The cooling electricity consumptions of Fig. 5 of the article were
+  obtained with this procedure and a tolerance of 1 K
+  (`--iteration as-published --tol 1`).
 
-The results of the article (Fig. 5) cover the cooling season, from 1 April to
-31 October, with a tolerance of 1 K. These are the default values of
-`--start`, `--end` and `--tol`.
+The results of Fig. 5 cover the cooling season, from 1 April to 31 October,
+which are the default values of `--start` and `--end`.
 
 `coupled_energyplus.py` writes the daily results (iterations, residual,
 cooling electricity) to `results_<material>.csv` and prints the monthly
@@ -133,9 +133,9 @@ cooling electricity consumption.
   (wavelength in µm, transmittance), from the infrared transmission spectra
   published by the Gemini Observatory:
   https://www.gemini.edu/observing/telescopes-and-sites/sites#Transmission
-- The measured reflectance spectra of the roofing materials are available from
-  the corresponding author of the article upon reasonable request. The
-  expected file names and format are described in `data/README.md`.
+- `data/spectra/`: measured hemispherical reflectance spectra of the five
+  roofing materials, 0.25–19.974 µm (wavelength in µm, reflectance in %). The
+  files are described in `data/README.md`.
 
 ## Citation
 

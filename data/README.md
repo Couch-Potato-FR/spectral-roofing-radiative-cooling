@@ -1,6 +1,6 @@
 # Data
 
-## Reference spectra (included)
+## Reference spectra
 
 | File | Content | Columns |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ https://www.gemini.edu/observing/telescopes-and-sites/sites#Transmission
 
 ## Measured spectra of the roofing materials (`spectra/`)
 
-The scripts expect one file per material in `data/spectra/`:
+One file per material:
 
 | Material | File |
 | --- | --- |
@@ -26,12 +26,12 @@ The scripts expect one file per material in `data/spectra/`:
 Each file holds a two-column array: wavelength (µm, 0.25–19.974) and
 hemispherical spectral reflectance (%), obtained by merging the UV–Vis–NIR
 (PerkinElmer Lambda 1050) and mid-infrared (PerkinElmer Spectrum 3 FTIR with
-integrating sphere) measurements. MATLAB `.mat` files (v5 or v7.3) and
-two-column `.csv` files are accepted; another directory can be given to the
-scripts with `--spectra-dir`.
+integrating sphere) measurements. The files are in the MATLAB v7.3 (HDF5)
+format.
 
-These measurements are available from the corresponding author of the article
-upon reasonable request.
+To use other spectra, give their directory to the scripts with
+`--spectra-dir`; MATLAB `.mat` files (v5 or v7.3) and two-column `.csv` files
+are accepted.
 
 ## Weather file (`weather/`)
 

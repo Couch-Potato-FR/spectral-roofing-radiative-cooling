@@ -81,12 +81,14 @@ def main():
     parser.add_argument("--spectra-dir", default=DATA_DIR / "spectra")
     parser.add_argument("--start", type=parse_date, default=(4, 1), metavar="MM-DD", help="first day (default 04-01)")
     parser.add_argument("--end", type=parse_date, default=(10, 31), metavar="MM-DD", help="last day (default 10-31)")
-    parser.add_argument("--tol", type=float, default=1.0, help="convergence tolerance on the surface temperature, K")
+    parser.add_argument(
+        "--tol", type=float, default=0.1, help="convergence tolerance on the surface temperature, K (default 0.1)"
+    )
     parser.add_argument("--max-iter", type=int, default=50)
     parser.add_argument("--initial-temperature", type=float, default=297.15, help="first surface temperature guess, K")
     parser.add_argument(
-        "--iteration", choices=["converged", "as-published"], default="as-published",
-        help="'converged': the flux is recomputed and EnergyPlus re-run at every iteration. "
+        "--iteration", choices=["converged", "as-published"], default="converged",
+        help="'converged' (default): the flux is recomputed and EnergyPlus re-run at every iteration. "
         "'as-published': the flux of each day is computed once, from the surface temperature "
         "estimate carried over from the previous day (see README).",
     )
