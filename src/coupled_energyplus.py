@@ -79,6 +79,10 @@ def main():
     parser.add_argument("--weather", default=ep.DEFAULT_WEATHER, help="EPW weather file")
     parser.add_argument("--idf", default=TEMPLATE_IDF, help="EnergyPlus input file used as template")
     parser.add_argument("--spectra-dir", default=DATA_DIR / "spectra")
+    parser.add_argument(
+        "--solar-absorptance", type=float,
+        help="solar absorptance of the roof (default: value of the input file, 0.89)",
+    )
     parser.add_argument("--start", type=parse_date, default=(4, 1), metavar="MM-DD", help="first day (default 04-01)")
     parser.add_argument("--end", type=parse_date, default=(10, 31), metavar="MM-DD", help="last day (default 10-31)")
     parser.add_argument(
@@ -100,7 +104,7 @@ def main():
     weather = ep.read_epw(args.weather)
     surface = load_material(args.material, args.spectra_dir)
     template = ep.read_idf(args.idf)
-    ep.set_roof_absorptance(template, thermal="0.000001", solar=MATERIALS[args.material]["solar_absorptance"])
+    ep.set_roof_absorptance(template, thermal="0.000001", solar=args.solar_absorptance)
 
     results = Path(args.results or f"results_{args.material}.csv")
     monthly = np.zeros(12)

@@ -38,6 +38,12 @@ coupled Python–EnergyPlus simulation described in the article.
   can be downloaded from https://energyplus.net/weather and placed in
   `data/weather/`.
 
+The scripts were tested with Python 3.9, NumPy 2.0, SciPy 1.13, pandas 2.3 and
+h5py 3.14, and with EnergyPlus 24.2.0 on macOS (Apple silicon). The results of
+the article were obtained with EnergyPlus 24.2.0 on Windows; for identical
+input files, the macOS build gives a cooling electricity consumption 2–3%
+lower than the Windows build.
+
 ## Usage
 
 The commands are run from the root of the repository.
@@ -95,7 +101,8 @@ thermal absorptance to 10⁻⁶. The net spectral long-wave flux
 P_LWR,spectral = P_rad − P_atm is instead applied to the outside face of the
 roof (surface `TOP-1`) as an hourly heat sink, through the schedule
 `RC_qDelta_Sched` of a `SurfaceProperty:HeatBalanceSourceTerm` object. The
-solar absorptance of the roof is the AM1.5-weighted value of the material.
+solar absorptance of the roof is that of the material `F08` in the input file,
+0.89; another value can be given with `--solar-absorptance`.
 
 P_rad depends on the roof surface temperature, which is itself a result of
 EnergyPlus. The simulation therefore proceeds day by day: the 24 hourly fluxes

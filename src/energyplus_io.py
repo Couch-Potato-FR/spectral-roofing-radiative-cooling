@@ -102,11 +102,15 @@ def set_run_period(lines, begin, end, name="Run Period 1"):
     })
 
 
-def set_roof_absorptance(lines, thermal, solar, material="F08"):
-    """Set the radiative properties of the roof layer (visible = solar)."""
-    set_fields(lines, "Material", material, {
-        "Thermal Absorptance": thermal, "Solar Absorptance": solar, "Visible Absorptance": solar,
-    })
+def set_roof_absorptance(lines, thermal, solar=None, material="F08"):
+    """Set the radiative properties of the roof layer (visible = solar).
+
+    With ``solar=None`` the solar and visible absorptance of the input file are kept.
+    """
+    values = {"Thermal Absorptance": thermal}
+    if solar is not None:
+        values.update({"Solar Absorptance": solar, "Visible Absorptance": solar})
+    set_fields(lines, "Material", material, values)
 
 
 def read_idf(path):
@@ -134,13 +138,15 @@ def find_energyplus(executable=None):
 
 def run_energyplus(executable, idf, weather, output_dir):
     """Run EnergyPlus (with ReadVarsESO, so that the .csv outputs are written)."""
-    output_dir = Path(output_dir)
+    output_dir = Path(output_dir).resolve()
     if output_dir.exists():
         shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True)
+    # ReadVarsESO writes temporary files in the current directory: run from the
+    # output directory so that simultaneous simulations do not interfere.
     result = subprocess.run(
-        [executable, "-w", str(weather), "-d", str(output_dir), "-r", str(idf)],
-        capture_output=True, text=True,
+        [executable, "-w", str(Path(weather).resolve()), "-d", str(output_dir), "-r", str(Path(idf).resolve())],
+        capture_output=True, text=True, cwd=output_dir,
     )
     if result.returncode != 0 or not (output_dir / "eplusout.csv").exists():
         err_file = output_dir / "eplusout.err"
