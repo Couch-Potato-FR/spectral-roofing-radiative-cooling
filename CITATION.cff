@@ -4,6 +4,10 @@ title: "Spectrally resolved radiative properties of roofing materials: computati
 authors:
   - family-names: Yan
     given-names: Yufei
+version: 1.0.0
+doi: 10.5281/zenodo.24682286
+repository-code: "https://github.com/Couch-Potato-FR/spectral-roofing-radiative-cooling"
+license: MIT
 preferred-citation:
   type: article
   title: "Spectrally resolved radiative properties of roofing materials for urban heat mitigation and building energy assessment"

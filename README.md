@@ -1,5 +1,7 @@
 # Spectrally resolved radiative properties of roofing materials
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24682286.svg)](https://doi.org/10.5281/zenodo.24682286)
+
 Computational scripts for the article
 
 > Y. Yan, A. Hervé, M. Hendel, T. Bourouina, E. Nefzaoui,
@@ -148,6 +150,9 @@ cooling electricity consumption.
 
 If you use this code, please cite the article above. Citation metadata are
 given in `CITATION.cff`.
+
+Version 1.0.0, which corresponds to the article, is archived on Zenodo:
+https://doi.org/10.5281/zenodo.24682286
 
 ## License
 
