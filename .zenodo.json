@@ -1,0 +1,29 @@
+{
+  "title": "Spectrally resolved radiative properties of roofing materials: computational scripts and spectral data",
+  "upload_type": "software",
+  "description": "<p>Computational scripts and measured spectral data for the article: Y. Yan, A. Hervé, M. Hendel, T. Bourouina, E. Nefzaoui, <em>Spectrally resolved radiative properties of roofing materials for urban heat mitigation and building energy assessment</em>, Urban Climate 70 (2026) 103169, https://doi.org/10.1016/j.uclim.2026.103169.</p><p>The repository contains the spectral radiative cooling model, the coupled Python–EnergyPlus simulation, the EnergyPlus input files of the five-zone building and the measured hemispherical reflectance spectra (0.25–19.974 µm) of the five roofing materials: new zinc, 3–4-year zinc, 150-year zinc, quartz zinc and copper.</p>",
+  "creators": [
+    {
+      "name": "Yan, Yufei",
+      "affiliation": "ESYCOM Lab., Univ. Gustave Eiffel, CNRS, Marne-la-Vallée, France"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "radiative cooling",
+    "spectral emissivity",
+    "roofing materials",
+    "zinc",
+    "building energy simulation",
+    "EnergyPlus",
+    "urban heat mitigation"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.1016/j.uclim.2026.103169",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article"
+    }
+  ]
+}
