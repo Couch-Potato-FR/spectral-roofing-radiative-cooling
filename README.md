@@ -7,10 +7,37 @@ Computational scripts for the article
 > Y. Yan, A. Hervé, M. Hendel, T. Bourouina, E. Nefzaoui,
 > *Spectrally resolved radiative properties of roofing materials for urban heat
 > mitigation and building energy assessment*, Urban Climate 70 (2026) 103169.
-> https://doi.org/10.1016/j.uclim.2026.103169
+> [https://doi.org/10.1016/j.uclim.2026.103169](https://doi.org/10.1016/j.uclim.2026.103169)
 
 The repository contains the spectral radiative cooling calculations and the
 coupled Python–EnergyPlus simulation described in the article.
+
+<!-- === DEMO_ADDON_START (delete this block to restore original README) === -->
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776ab)](https://www.python.org/)
+[![EnergyPlus](https://img.shields.io/badge/EnergyPlus-24.2-e05a2b)](https://energyplus.net)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+```text
+Inputs (spectra, AM1.5, transmittance, IWEC EPW)
+  │
+  ▼
+src/spectral_model.py ──► P_LWR,spectral = P_rad − P_atm (RC_qDelta_Sched)
+  │                                          │
+  ▼ (loop until max |T_sim − T_est| < tol)   ▼
+T_est update ◄──── EnergyPlus 24.2 (roof absorptance = 1e-6, TOP-1) ──► results_<material>.csv
+```
+
+<details>
+<summary>Quick commands (converged vs. as-published)</summary>
+
+```bash
+export ENERGYPLUS_EXE=/path/to/energyplus
+python src/coupled_energyplus.py --material zinc_150_year --iteration as-published --tol 1
+python src/coupled_energyplus.py --material zinc_150_year --iteration converged --tol 0.1
+```
+
+</details>
+<!-- === DEMO_ADDON_END === -->
 
 ## Contents
 
@@ -37,7 +64,7 @@ coupled Python–EnergyPlus simulation described in the article.
   input files are in the 24.2 format; other versions need them to be converted
   with the EnergyPlus IDF version updater.
 - The weather file `FRA_Paris.Orly.071490_IWEC.epw` (Paris-Orly, IWEC), which
-  can be downloaded from https://energyplus.net/weather and placed in
+  can be downloaded from [https://energyplus.net/weather](https://energyplus.net/weather) and placed in
   `data/weather/`.
 
 The scripts were tested with Python 3.9, NumPy 2.0, SciPy 1.13, pandas 2.3 and
@@ -141,7 +168,7 @@ cooling electricity consumption.
 - `data/Trans_litt_03_20mum.mat`: zenith atmospheric transmittance spectrum
   (wavelength in µm, transmittance), from the infrared transmission spectra
   published by the Gemini Observatory:
-  https://www.gemini.edu/observing/telescopes-and-sites/sites#Transmission
+  [https://www.gemini.edu/observing/telescopes-and-sites/sites#Transmission](https://www.gemini.edu/observing/telescopes-and-sites/sites#Transmission)
 - `data/spectra/`: measured hemispherical reflectance spectra of the five
   roofing materials, 0.25–19.974 µm (wavelength in µm, reflectance in %). The
   files are described in `data/README.md`.
@@ -152,10 +179,12 @@ If you use this code, please cite the article above. Citation metadata are
 given in `CITATION.cff`.
 
 Version 1.0.0, which corresponds to the article, is archived on Zenodo:
-https://doi.org/10.5281/zenodo.24682286
+[https://doi.org/10.5281/zenodo.24682286](https://doi.org/10.5281/zenodo.24682286)
 
 ## License
 
 The code is released under the MIT License (see `LICENSE`). The EnergyPlus
 input files are derived from an example file distributed with EnergyPlus and
 remain subject to the EnergyPlus license (see `energyplus/README.md`).
+
+```
